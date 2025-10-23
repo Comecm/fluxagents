@@ -1,0 +1,28 @@
+curator_task:
+  description: >
+    Sélectionne les 2 meilleurs posts à publier cette semaine.
+  expected_output: |
+    Une liste de 2 publications finales prêtes pour validation.
+  agent: curator
+
+scout_task:
+  description: >
+    Cherche les dernières actualités pertinentes dans le domaine de l'IA agentique,
+    CrewAI, LangGraph, LM Studio, et les technologies open-source liées.
+  expected_output: >
+    Une liste de 3 à 5 actualités avec titre, résumé court et lien.
+  agent: scout
+
+scheduler_task:
+  description: >
+    Présente les 2 posts retenus, attend ta validation avant de les publier automatiquement.
+  expected_output: >
+    Résumé de la semaine et une confirmation requise pour publication
+  agent: scheduler
+
+writer_task:
+  description: >
+    Rédige 3 à 4 brouillons de posts LinkedIn à partir de ta progression (progress_log.json) et des actualités.
+  expected_output: >
+    3 à 4 publications LinkedIn prêtes à l'emploi (150–200 mots chacune), ton naturel, hashtags pertinents.
+  agent: writer

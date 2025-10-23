@@ -1,0 +1,23 @@
+[project]
+name = "fluxagents"
+version = "0.1.0"
+description = "FluxAgents using crewAI"
+authors = [{ name = "Come Marsac", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.203.1,<1.0.0"
+]
+
+[project.scripts]
+fluxagents = "fluxagents.main:run"
+run_crew = "fluxagents.main:run"
+train = "fluxagents.main:train"
+replay = "fluxagents.main:replay"
+test = "fluxagents.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
