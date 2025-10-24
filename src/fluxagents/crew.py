@@ -14,6 +14,10 @@ class Fluxagents():
 
     agents: List[BaseAgent]
     tasks: List[Task]
+    
+    @before_kickoff
+    def before_kickoff_function(self, inputs):
+        return inputs
 
     # Learn more about YAML configuration files here:
     # Agents: https://docs.crewai.com/concepts/agents#yaml-configuration-recommended
@@ -21,25 +25,11 @@ class Fluxagents():
     
     # If you would like to add tools to your agents, you can learn more about it here:
     # https://docs.crewai.com/concepts/agents#agent-tools
-    @agent
-    def scout(self) -> Agent:
-        return Agent(
-            config=self.agents_config['scout'], # type: ignore[index]
-            verbose=True,
-            tools=[news_tool]
-        )
 
     @agent
     def writer(self) -> Agent:
         return Agent(
             config=self.agents_config['writer'], # type: ignore[index]
-            verbose=True
-        )
-
-    @agent
-    def curator(self) -> Agent:
-        return Agent(
-            config=self.agents_config['curator'], # type: ignore[index]
             verbose=True
         )
     
@@ -50,22 +40,18 @@ class Fluxagents():
             verbose=True
         )
 
-    @task
-    def scout_task(self) -> Task:
-        return Task(
-            config=self.tasks_config['scout_task'], # type: ignore[index]
+    @agent
+    def curator(self) -> Agent:
+        return Agent(
+            config=self.agents_config['curator'], # type: ignore[index]
+            verbose=True
         )
 
     @task
     def writer_task(self) -> Task:
         return Task(
             config=self.tasks_config['writer_task'], # type: ignore[index]
-        )
-
-    @task
-    def curator_task(self) -> Task:
-        return Task(
-            config=self.tasks_config['curator_task'], # type: ignore[index]
+            output_file='output/posts.md'
         )
 
     @task
@@ -73,6 +59,12 @@ class Fluxagents():
         return Task(
             config=self.tasks_config['scheduler_task'], # type: ignore[index]
             output_file='output/report.md'
+        )
+
+    @task
+    def curator_task(self) -> Task:
+        return Task(
+            config=self.tasks_config['curator_task'], # type: ignore[index]
         )
     
     @crew

@@ -17,7 +17,13 @@ def run():
     """
     Run the crew.
     """
+    progress_input = input("Project updates and findings: ")
+    inputs = {
+    'progress': progress_input
+    }
+
     try:
-        Fluxagents().crew().kickoff()
+        output = Fluxagents().crew().kickoff(inputs=inputs)
     except Exception as e:
         raise Exception(f"An error occurred while running the crew: {e}")
+    print(f"\nToken Usage:\n{output.token_usage}\n")

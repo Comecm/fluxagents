@@ -28,7 +28,7 @@ class GetNewsTool(BaseTool):
         url = "https://newsapi.org/v2/everything"
         params = {
             "q": "agentic AI OR CrewAI OR LangGraph OR open-source AI OR multi-agent systems",
-            "language": "fr",
+            "language": "en",
             "sortBy": "publishedAt",
             "pageSize": 5,
             "apiKey": api_key
