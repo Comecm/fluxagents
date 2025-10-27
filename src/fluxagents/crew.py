@@ -32,6 +32,13 @@ class Fluxagents():
             config=self.agents_config['writer'], # type: ignore[index]
             verbose=True
         )
+
+    @agent
+    def curator(self) -> Agent:
+        return Agent(
+            config=self.agents_config['curator'], # type: ignore[index]
+            verbose=True
+        )
     
     @agent
     def scheduler(self) -> Agent:
@@ -40,31 +47,23 @@ class Fluxagents():
             verbose=True
         )
 
-    @agent
-    def curator(self) -> Agent:
-        return Agent(
-            config=self.agents_config['curator'], # type: ignore[index]
-            verbose=True
-        )
-
     @task
     def writer_task(self) -> Task:
         return Task(
             config=self.tasks_config['writer_task'], # type: ignore[index]
-            output_file='output/posts.md'
-        )
-
-    @task
-    def scheduler_task(self) -> Task:
-        return Task(
-            config=self.tasks_config['scheduler_task'], # type: ignore[index]
-            output_file='output/report.md'
         )
 
     @task
     def curator_task(self) -> Task:
         return Task(
             config=self.tasks_config['curator_task'], # type: ignore[index]
+            output_file='output/report.md'
+        )
+
+    @task
+    def scheduler_task(self) -> Task:
+        return Task(
+            config=self.tasks_config['scheduler_task'], # type: ignore[index]
         )
     
     @crew
@@ -74,8 +73,16 @@ class Fluxagents():
         # https://docs.crewai.com/concepts/knowledge#what-is-knowledge
 
         return Crew(
-            agents=self.agents, # Automatically created by the @agent decorator
-            tasks=self.tasks, # Automatically created by the @task decorator
+            agents=[
+                self.writer(),
+                self.curator(),
+                self.scheduler()
+            ],
+            tasks=[
+                self.writer_task(),
+                self.curator_task(),
+                self.scheduler_task()
+            ],
             process=Process.sequential,
             verbose=True,
             # process=Process.hierarchical, # In case you wanna use that instead https://docs.crewai.com/how-to/Hierarchical/
